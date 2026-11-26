@@ -324,7 +324,7 @@ const Hero = () => {
 
             <h1
   ref={headlineRef}
-  className="text-3xl md:text-5xl font-black text-black tracking-tight mb-6"
+  className="text-3xl md:text-5xl font-semibold text-black tracking-tight mb-6"
 >
 
   Websites, die Interessenten
@@ -375,7 +375,7 @@ const Hero = () => {
                 className="hidden md:block text-[15px] xl:text-[1.05rem] text-[#000814]/85 mb-5"
               >
                 Ohne ein System, das aktiv Anfragen erzeugt,
-                bleiben Sie abhängig von Empfehlungen – und wissen nie,
+                bleiben Sie abhängig von Empfehlungen und wissen nie,
                 wie viele Anfragen nächsten Monat tatsächlich kommen.
               </p>
 

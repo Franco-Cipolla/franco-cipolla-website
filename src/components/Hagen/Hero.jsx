@@ -536,7 +536,7 @@ useLayoutEffect(() => {
 
             <h1
   ref={headlineRef}
-  className="text-3xl md:text-5xl font-black text-black tracking-tight mb-6"
+  className="text-3xl md:text-5xl font-semibold text-black tracking-tight mb-6"
 >
   Websites, die Interessenten
 
