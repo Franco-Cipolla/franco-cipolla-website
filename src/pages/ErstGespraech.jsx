@@ -6,7 +6,9 @@ import { Helmet } from "react-helmet-async";
 import CalendlyFallBackForm from "../components/CalendlyFallbackForm";
 import Testimonials from "../components/Testimonials";
 import VideoPlayer from "../components/VideoPlayer";
-import { FaChevronDown } from "react-icons/fa";
+import CTA1 from "../components/CTA1";
+import { FaChevronDown, FaArrowDown } from "react-icons/fa";
+import awardLogo from "../assets/neuroweb-award-logo.png";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -151,7 +153,7 @@ const StickyMobileCTA = ({ formRef }) => {
   return (
     <div
       aria-hidden={!visible}
-      className={`fixed inset-x-0 bottom-0 z-50 transition-transform duration-300 motion-reduce:transition-none sm:hidden ${
+      className={`fixed inset-x-0 bottom-0 z-[99999] transition-transform duration-300 motion-reduce:transition-none sm:hidden ${
         visible ? "translate-y-0" : "translate-y-full"
       }`}
     >
@@ -164,7 +166,7 @@ const StickyMobileCTA = ({ formRef }) => {
           type="button"
           tabIndex={visible ? 0 : -1}
           onClick={() => scrollToEl(formRef)}
-          className="flex-none rounded-full bg-[#001D3D] px-5 py-2.5 text-[13px] font-semibold text-white transition-transform active:scale-95"
+          className="flex-none rounded-lg border-2 border-[#003566] bg-[#001D3D] px-5 py-2.5 text-[13px] font-semibold text-white transition-transform active:scale-95"
         >
           Jetzt anfragen
         </button>
@@ -236,7 +238,7 @@ const NsHeader = ({ id, eyebrow, title, highlight, sub }) => (
 );
 
 /* Gemeinsames Grundgerüst: Header wie bei Pain/FAQ (Eyebrow + Headline mit Highlight + Subline) */
-const NsSection = ({ id, eyebrow, title, highlight, sub, items }) => {
+const NsSection = ({ id, eyebrow, title, highlight, sub, items, footer }) => {
   const rootRef = useRef(null);
   const armed = useNsReveal(rootRef);
 
@@ -277,6 +279,7 @@ const NsSection = ({ id, eyebrow, title, highlight, sub, items }) => {
             </li>
           ))}
         </ol>
+        {footer}
       </Container>
     </section>
   );
@@ -686,7 +689,7 @@ const HeroBackground = () => (
 
     {/* weiche Farbflächen, nur transform animiert (günstig für die GPU) */}
     <div className="hb-a absolute -left-[12%] -top-[20%] h-[40rem] w-[40rem] rounded-full will-change-transform" style={{ background: "radial-gradient(closest-side, rgba(47,123,255,.22), transparent)" }} />
-    <div className="hb-b absolute -right-[10%] top-[2%] h-[36rem] w-[36rem] rounded-full will-change-transform" style={{ background: "radial-gradient(closest-side, rgba(34,197,94,.15), transparent)" }} />
+    <div className="hb-b absolute hidden md:block -right-[10%] top-[2%] h-[36rem] w-[36rem] rounded-full will-change-transform" style={{ background: "radial-gradient(closest-side, rgba(34,197,94,.15), transparent)" }} />
     <div className="hb-c absolute left-[26%] top-[40%] h-[32rem] w-[32rem] rounded-full will-change-transform" style={{ background: "radial-gradient(closest-side, rgba(139,92,246,.13), transparent)" }} />
 
     {/* Gitter, zur Mitte hin sichtbar, an den Rändern ausgeblendet */}
@@ -734,14 +737,44 @@ const scrollToId = (e, id) => {
   });
 };
 
+/* ── Hintergrund Formular ─── */
+/* Hintergrund hinter dem Formular (nutzt die .hb-* Animationen der Hero) */
+const FormBackground = () => (
+  <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+    <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-white to-transparent" />
+    <div className="hb-b absolute -left-[12%] top-[18%] h-[34rem] w-[34rem] rounded-full will-change-transform" style={{ background: "radial-gradient(closest-side, rgba(47,123,255,.17), transparent)" }} />
+    <div className="hb-c absolute -right-[10%] top-[4%] h-[32rem] w-[32rem] rounded-full will-change-transform" style={{ background: "radial-gradient(closest-side, rgba(139,92,246,.14), transparent)" }} />
+    <div className="hb-a absolute hidden md:block left-[34%] bottom-[-14%] h-[28rem] w-[28rem] rounded-full will-change-transform" style={{ background: "radial-gradient(closest-side, rgba(34,197,94,.12), transparent)" }} />
+
+    {/* Punktraster, zur Mitte hin sichtbar */}
+    <div
+      className="absolute inset-0"
+      style={{
+        backgroundImage: "radial-gradient(rgba(11,37,64,.16) 1.1px, transparent 1.3px)",
+        backgroundSize: "24px 24px",
+        WebkitMaskImage: "radial-gradient(ellipse 70% 60% at 50% 45%, #000 20%, transparent 78%)",
+        maskImage: "radial-gradient(ellipse 70% 60% at 50% 45%, #000 20%, transparent 78%)",
+      }}
+    />
+
+    <svg className="absolute left-1/2 top-1/2 h-[52rem] w-[52rem] -translate-x-1/2 -translate-y-1/2 text-[#003566]" viewBox="0 0 800 800" fill="none">
+      <circle cx="400" cy="400" r="250" stroke="currentColor" strokeOpacity=".08" />
+      <circle cx="400" cy="400" r="340" stroke="currentColor" strokeOpacity=".06" strokeDasharray="3 9" />
+    </svg>
+
+    <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white to-transparent" />
+  </div>
+);
+
 const trustBadges = [
   { text: "Persönlich aus Ennepetal", d: "M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11z M12 12.2a2.3 2.3 0 1 0 0-4.6 2.3 2.3 0 0 0 0 4.6z" },
   { text: "Antwort meist in 24 Std.", d: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 7.5V12l3 2" },
-  { text: "In 2 bis 4 Wochen online", d: "M5 5.5h14V20H5z M5 10h14 M9 3.5v3.5 M15 3.5v3.5" },
+
 ];
 
 const badgeCls =
-  "inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/80 px-3.5 py-2 text-[13px] font-medium text-[#0B2540] backdrop-blur";
+  "inline-flex items-center gap-2 rounded-xl border-2 border-[#001D3D] bg-white px-3.5 py-2 text-[12px] font-bold text-[#001D3D] shadow-[2px_2px_0px_#001D3D] md:text-[13px]";
+const tilt = ["rotate-[-1deg]", "rotate-[1deg]", "rotate-[-0.5deg]", "rotate-[1.5deg]"];
 
 const HeroTrust = () => (
   <ul data-hero="fade" className="mt-8 flex max-w-[48rem] list-none flex-wrap justify-center gap-2.5 p-0">
@@ -749,14 +782,14 @@ const HeroTrust = () => (
       <a
         href="#bewertung"
         onClick={(e) => scrollToId(e, "bewertung")}
-        className={`${badgeCls} outline-none transition-colors hover:border-[#F5A524]/60 focus-visible:ring-2 focus-visible:ring-[#00A6FB]`}
+        className={`${badgeCls} ${tilt[0]} outline-none transition-transform hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-[#00A6FB]`}
       >
         <Stars size={14} />
-        5 Sterne Bewertung
+        5 Sterne auf Google
       </a>
     </li>
-    {trustBadges.map(({ text, d }) => (
-      <li key={text} className={badgeCls}>
+    {trustBadges.map(({ text, d }, i) => (
+      <li key={text} className={`${badgeCls} ${tilt[i + 1]}`}>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" style={{ color: NS_BLUE }}>
           <path d={d} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
@@ -784,72 +817,129 @@ const FloatChip = ({ d, title, sub, className, delay }) => (
   </div>
 );
 
-/* ── Bewertung: eigene Karte im Stil der restlichen Seite ───────
-   Trag Text, Name usw. unten in REVIEW ein. Solange text leer ist,
-   wird weiterhin die alte <Testimonials />-Komponente angezeigt. */
-const REVIEW = {
-  text: "",
-  name: "",
-  role: "", // z. B. "Dachdeckerbetrieb, Ennepetal"
-  source: "", // z. B. "Google" oder leer lassen
-  avatarSrc: "", // optional
-};
-
-const ReviewCard = ({ text, name, role, source, avatarSrc }) => (
-  <figure data-reveal className="mx-auto w-full max-w-[56rem] rounded-[22px] border border-black/10 bg-[#F3F4F7] p-2.5">
-    <div
-      className="relative overflow-hidden rounded-2xl border border-black/[0.06] bg-white px-6 py-10 text-center sm:px-14 sm:py-14"
-      style={nsTint("47,123,255")}
-    >
-      <svg aria-hidden="true" width="120" height="120" viewBox="0 0 24 24" className="absolute left-5 top-3 text-[#003566] opacity-[0.06] sm:left-10 sm:top-6">
-        <path fill="currentColor" d="M9.5 6C6.5 7 4.5 9.6 4.5 13v5h6v-6h-3c0-2 1-3.3 3-4L9.5 6zm9 0c-3 1-5 3.6-5 7v5h6v-6h-3c0-2 1-3.3 3-4L18.5 6z" />
-      </svg>
-
-      <div className="relative flex flex-col items-center">
-        <Stars size={22} />
-        <blockquote className="mt-5 max-w-[40rem] text-[clamp(19px,2.5vw,28px)] font-semibold leading-[1.35] tracking-tight text-[#0B2540]">
-          „{text}“
-        </blockquote>
-        <figcaption className="mt-7 flex items-center gap-3 text-left">
-          <NsAvatar name={name} src={avatarSrc || undefined} />
-          <span className="leading-tight">
-            <b className="block text-[15px] font-semibold text-[#0B2540]">{name}</b>
-            <small className="block text-[13px] text-[#5B6B80]">
-              {[role, source].filter(Boolean).join(" · ")}
-            </small>
-          </span>
-        </figcaption>
+/* ── "Kommt Ihnen das bekannt vor?" im Karten-Design ─────────── */
+const NsScenePainChart = () => (
+  <div className="absolute inset-0 flex items-center justify-center px-5" style={nsTint("47,123,255")}>
+    <div className={`ns-pop w-full max-w-[17rem] rounded-2xl bg-white p-4 ${nsShadow}`}>
+      <div className="flex items-baseline justify-between">
+        <b className="text-[13px] font-semibold text-[#0B2540]">Anfragen pro Woche</b>
+        <small className="text-[11px] text-[#8A97A8]">Beispiel</small>
+      </div>
+      <div className="mt-4 flex h-20 items-end gap-2">
+        {[0, 2, 0, 0, 1, 0, 3, 0].map((h, i) => (
+          <span
+            key={i}
+            className="flex-1 rounded-t"
+            style={{ height: h ? `${h * 28}%` : "4px", background: h ? NS_BLUE : "rgba(11,37,64,.12)" }}
+          />
+        ))}
+      </div>
+      <div className="mt-2 flex justify-between text-[10px] text-[#8A97A8]">
+        <span>vor 8 Wochen</span>
+        <span>heute</span>
       </div>
     </div>
-  </figure>
+  </div>
 );
 
-/* ── Pain-Icons ──────────────────────────────────────────────── */
-const PainIcon = ({ d }) => (
-  <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-[#001D3D] text-[#60d4ff]">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d={d} stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  </span>
+const NsScenePainSources = () => (
+  <div className="absolute inset-0 flex items-center justify-center px-5" style={nsTint("34,197,94")}>
+    <div className={`ns-pop w-full max-w-[17rem] rounded-2xl bg-white p-4 ${nsShadow}`}>
+      <div className="flex items-baseline justify-between">
+        <b className="text-[13px] font-semibold text-[#0B2540]">Woher Anfragen kommen</b>
+        <small className="text-[11px] text-[#8A97A8]">Beispiel</small>
+      </div>
+      <ul className="m-0 mt-4 list-none space-y-3 p-0">
+        {[
+          ["Empfehlungen", "86%", NS_BLUE],
+          ["Google", "9%", "rgba(11,37,64,.25)"],
+          ["Ihre Website", "5%", "rgba(11,37,64,.25)"],
+        ].map(([label, w, color], i) => (
+          <li key={label} className="ns-tick" style={{ "--i": i }}>
+            <span className="mb-1 block text-[12px] text-[#33435A]">{label}</span>
+            <span className="block h-2 rounded-full bg-[#0B2540]/[0.07]">
+              <span className="block h-2 rounded-full" style={{ width: w, background: color }} />
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
 );
 
-const pains = [
-  {
-    d: "M3 13l2.2-7h13.6L21 13v5H3z M3 13h5l1 2h6l1-2h5",
-    title: "Anfragen kommen, aber selten und unregelmäßig",
-    body: "Manchmal meldet sich jemand, manchmal wochenlang nicht. Sie wissen nie, was nächsten Monat über die Website kommt.",
-  },
-  {
-    d: "M4 10a6 6 0 0 1 10.2-3.6L17 9 M17 4v5h-5 M20 14a6 6 0 0 1-10.2 3.6L7 15 M7 20v-5h5",
-    title: "Fast alles läuft noch über Empfehlungen",
-    body: "Solange die Stammkunden da sind, läuft es. Aber das liegt nicht an Ihrer Website, und das ist ein Problem.",
-  },
-  {
-    d: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 7v5l3 2",
-    title: "Für Online-Kram ist sowieso keine Zeit",
-    body: "Das Tagesgeschäft läuft. Wann soll man sich da noch um die Website kümmern? Also bleibt es, wie es ist.",
-  },
-];
+const NsScenePainTodo = () => (
+  <div className="absolute inset-0 flex items-center justify-center px-5" style={nsTint("139,92,246")}>
+    <div className={`ns-pop w-full max-w-[17rem] rounded-2xl bg-white p-4 ${nsShadow}`}>
+      <b className="block text-[13px] font-semibold text-[#0B2540]">Heute</b>
+      <ul className="m-0 mt-3 list-none space-y-2.5 p-0">
+        {[
+          { t: "Baustelle Müller", done: true },
+          { t: "Angebote schreiben", done: true },
+          { t: "Material bestellen", done: false },
+          { t: "Website aktualisieren", done: false, later: true },
+        ].map(({ t, done, later }, i) => (
+          <li key={t} className="ns-tick flex items-center gap-2.5 text-[13px]" style={{ "--i": i }}>
+            {done ? (
+              <span className="flex h-4 w-4 flex-none items-center justify-center rounded bg-[#22C55E] text-white">
+                <svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true">
+                  <path d="M3.5 8.4 6.6 11.4 12.5 5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
+            ) : (
+              <span className="h-4 w-4 flex-none rounded border-[1.5px] border-[#C3CAD6]" />
+            )}
+            <span className={later ? "text-[#8A97A8]" : "text-[#33435A]"}>{t}</span>
+            {later && (
+              <span className="ml-auto rounded-md px-1.5 py-0.5 text-[10px] font-semibold" style={nsTag}>
+                irgendwann
+              </span>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+);
+
+const NsPain = () => (
+  <NsSection
+    id="problem"
+    eyebrow="Kommt Ihnen das bekannt vor?"
+    title="Die Website ist da."
+    highlight="Nur das Telefon klingelt nicht."
+    items={[
+      {
+        label: "01",
+        heading: "Anfragen kommen, aber selten und unregelmäßig",
+        text: "Manchmal meldet sich jemand, manchmal wochenlang nicht. Sie wissen nie, was nächsten Monat über die Website kommt.",
+        scene: <NsScenePainChart />,
+      },
+      {
+        label: "02",
+        heading: "Fast alles läuft noch über Empfehlungen",
+        text: "Solange die Stammkunden da sind, läuft es. Aber das liegt nicht an Ihrer Website, und das ist ein Problem.",
+        scene: <NsScenePainSources />,
+      },
+      {
+        label: "03",
+        heading: "Für Online-Kram ist sowieso keine Zeit",
+        text: "Das Tagesgeschäft läuft. Wann soll man sich da noch um die Website kümmern? Also bleibt es, wie es ist.",
+        scene: <NsScenePainTodo />,
+      },
+    ]}
+    footer={
+      <div className="ns-item mx-auto mt-4 max-w-[64rem] rounded-[22px] border border-black/10 bg-[#F3F4F7] p-2.5">
+        <div className="rounded-2xl border border-black/[0.06] bg-white px-6 py-8 text-center sm:px-12 sm:py-10" style={nsTint("47,123,255")}>
+          <p className="mx-auto max-w-[44rem] text-[clamp(17px,2vw,22px)] font-semibold leading-[1.5] text-[#0B2540]">
+            In 15 Minuten sehen Sie konkret, warum Besucher kommen, aber nicht anrufen. Und was sich daran ändern lässt.{" "}
+            <span className="text-[#2F7BFF]">Ohne dass Sie vorher irgendetwas vorbereiten müssen.</span>
+          </p>
+        </div>
+      </div>
+    }
+  />
+);
+
 
 /* ─────────────────────────────────────────────────────────────
    SEITE
@@ -915,27 +1005,24 @@ const ErstGespraech = () => {
         <HeroBackground />
 
         <Container className="flex flex-col items-center text-center">
-          <p
-            data-hero="fade"
-            className="mb-5 inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/80 px-3.5 py-1.5 text-[12px] font-medium text-[#003566] backdrop-blur sm:text-[13px]"
-          >
-            <span className="h-2 w-2 flex-none animate-pulse rounded-full bg-green-500 motion-reduce:animate-none" />
-            Lokal für Betriebe in Ennepetal und NRW
-          </p>
+          <div data-hero="fade" className="mb-5 md:mb-6">
+            <div className="inline-flex rotate-[-1deg] items-center gap-2 rounded-xl border-2 border-[#001D3D] bg-white px-4 py-2 shadow-[3px_3px_0px_#001D3D]">
+              <span className="text-[13px] font-bold tracking-tight text-[#001D3D] md:text-sm">
+                📍 Lokal für Betriebe in Ennepetal und NRW
+              </span>
+            </div>
+          </div>
 
           <h1
             data-hero="h1"
-            className="max-w-[48rem] text-[clamp(30px,5.2vw,58px)] font-semibold leading-[1.07] tracking-tight text-[#000814]"
+            className="max-w-[48rem] text-3xl font-semibold leading-[1.15] tracking-tight text-black md:text-5xl md:leading-[1.1]"
           >
             In 15 Minuten Klarheit, wo Ihre Website <span className="text-[#003566]">Anfragen verliert</span>
           </h1>
 
-          <p
-            data-hero="fade"
-            className="mt-5 max-w-[38rem] text-[clamp(16px,1.6vw,19px)] leading-[1.65] text-black/65"
-          >
-            Für Handwerksbetriebe und Dienstleister. Danach wissen Sie genau, was fehlt, damit Ihr Telefon öfter
-            klingelt, und zwar von Leuten aus Ihrer Region.
+          <p data-hero="fade" className="mt-5 max-w-[40rem] text-[15px] text-[#000814]/85 md:text-lg">
+            <span className="font-semibold text-[#000814]">Für Handwerksbetriebe und Dienstleister.</span> Danach wissen
+            Sie genau, was fehlt, damit Ihr Telefon öfter klingelt, und zwar von Leuten aus Ihrer Region.
           </p>
 
           {/* Video mit eigenem Player */}
@@ -978,25 +1065,39 @@ const ErstGespraech = () => {
 
           {/* CTA */}
           <div data-hero="fade" className="mt-9 flex flex-col items-center gap-3">
-            <button
-              type="button"
+            <CTA1
+              bg="bg-[#001D3D]"
+              color="text-white"
+              hover="hover:text-white"
+              text="🔍 Kostenlose Website-Analyse"
+              pad="px-5 py-2.5"
+              icon={<FaArrowDown />}
+              to={null}
+              location="erstgespraech_hero"
               onClick={() => scrollToEl(formRef)}
-              className="group inline-flex items-center gap-3 rounded-full bg-[#001D3D] px-8 py-4 text-[16px] font-semibold text-white shadow-[0_14px_30px_-12px_rgba(0,29,61,0.7)] outline-none transition-transform hover:scale-[1.02] focus-visible:ring-2 focus-visible:ring-[#00A6FB] focus-visible:ring-offset-2 active:scale-95"
-            >
-              Kostenlose Analyse sichern
-              <span
-                aria-hidden="true"
-                className="flex h-6 w-6 items-center justify-center rounded-full bg-white/15 transition-transform duration-300 group-hover:translate-y-0.5 motion-reduce:transition-none"
-              >
-                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                  <path d="M6 2.5v7M3 6.5l3 3 3-3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </span>
-            </button>
-            <p className="text-[13px] text-black/50">Unverbindlich, 15 Minuten, keine Vorbereitung nötig</p>
+            />
+            <p className="text-[13px] text-black/60 md:text-sm">Unverbindlich, 15 Minuten, keine Vorbereitung nötig</p>
           </div>
 
           <HeroTrust />
+
+          <div data-hero="fade" className="mt-6 flex justify-center">
+            <a
+              href="https://wirkungswerk.de/award/gewinner-2026/#:~:text=Franco%20Cipolla%20%E2%80%93%20Webdesign%20&%20Digitale%20Kundengewinnung"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex max-w-full items-center gap-2 hover:underline"
+            >
+              <img
+                src={awardLogo}
+                alt="Neuroweb Award Franco Cipolla Webdesign & Digitale Kundengewinnung"
+                className="h-6 w-auto object-contain"
+              />
+              <span className="text-[13px] font-medium leading-tight text-black/50 underline underline-offset-4 md:text-sm">
+                Ausgezeichnet beim Neuro Web Award 2026
+              </span>
+            </a>
+          </div>
 
           {/* Transkript: im DOM (SEO, Barrierefreiheit), eingeklappt */}
           <details data-hero="fade" className="group mt-7 w-full max-w-[40rem] text-left">
@@ -1021,22 +1122,23 @@ const ErstGespraech = () => {
       </section>
 
       {/* ══ TERMIN / FORMULAR ══ */}
-      <section className="w-full px-4 pb-16 sm:px-6 sm:pb-24 lg:px-8" aria-labelledby="termin-heading">
+      <section className="relative isolate w-full px-4 py-14 sm:px-6 sm:py-20 lg:px-8" aria-labelledby="termin-heading">
+        <FormBackground />
         <div
           ref={formRef}
           id="termin"
           data-reveal
-          className="mx-auto w-full max-w-[40rem] scroll-mt-28 rounded-[20px] border border-black/10 bg-white shadow-[0_8px_40px_rgba(0,21,61,0.08)]"
+          className="mx-auto w-full max-w-[40rem] scroll-mt-28 rounded-[22px] border border-black/10 bg-white/95 shadow-[0_30px_70px_-30px_rgba(11,37,64,0.35)] ring-8 ring-white/50 backdrop-blur"
         >
           <div className="border-b border-black/10 px-5 pb-4 pt-5 text-center sm:px-8 sm:pb-5 sm:pt-7">
-            <p className="mb-1.5 text-[13px] font-semibold text-[#003566]/80">Ihr Termin</p>
+            <p className="mb-1.5 text-[13px] font-semibold text-[#003566]/80">Ihr nächster Schritt</p>
             <h2
               id="termin-heading"
               className="text-[clamp(22px,2.6vw,30px)] font-semibold leading-snug tracking-tight text-[#000814]"
             >
-              Wann passt es <span className="text-[#003566]">Ihnen?</span>
+              Ich analysiere Ihre Website, <span className="text-[#003566]">bevor wir sprechen</span>
             </h2>
-            <p className="mt-1.5 text-[13px] text-black/50">Ich melde mich persönlich zur Bestätigung.</p>
+            <p className="mx-auto mt-2 max-w-[28rem] text-[14px] leading-relaxed text-black/60">Tragen Sie Ihre Daten ein, den Rest übernehme ich. Ich melde mich persönlich bei Ihnen.</p>
           </div>
 
           <div className="px-5 py-5 sm:px-8 sm:py-7">
@@ -1044,8 +1146,8 @@ const ErstGespraech = () => {
           </div>
 
           <div className="px-5 pb-5 sm:px-8 sm:pb-6">
-            <p className="text-center text-[12px] text-black/45">
-              Ihre Daten werden nicht weitergegeben.{" "}
+            <p className="text-center text-[12px] leading-relaxed text-black/50">
+              Kein Verkaufsdruck, Sie entscheiden nach der Analyse. Ihre Daten werden nicht weitergegeben.{" "}
               <Link to="/datenschutz" className="underline transition-colors hover:text-[#003566]">
                 Datenschutz
               </Link>
@@ -1055,49 +1157,12 @@ const ErstGespraech = () => {
       </section>
 
       {/* ══ BEWERTUNG ══ */}
-      <section id="bewertung" className="w-full px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
-        {REVIEW.text ? (
-          <ReviewCard {...REVIEW} />
-        ) : (
-          <Container>
-            <Testimonials showCta={false} hasPadding={false} showTitle={true} eyebrowStyle={true} />
-          </Container>
-        )}
+      <section id="bewertung" className="w-full px-4 sm:px-6 lg:px-8">
+        <Testimonials showCta={false} hasPadding={false} showTitle={true} eyebrowStyle={true} className="!py-6 sm:!py-10" />
       </section>
 
       {/* ══ PAIN ══ */}
-      <section className={`w-full ${sectionPad}`} aria-labelledby="pain-heading">
-        <Container>
-          <div data-reveal className="mx-auto mb-10 max-w-[40rem] text-center sm:mb-14">
-            <Eyebrow>Kommt Ihnen das bekannt vor?</Eyebrow>
-            <H2 id="pain-heading">
-              Die Website ist da. <span className="text-[#003566]">Nur das Telefon klingelt nicht.</span>
-            </H2>
-          </div>
-
-          <div className="grid grid-cols-1 gap-x-10 gap-y-10 md:grid-cols-3">
-            {pains.map(({ d, title, body }) => (
-              <div key={title} data-reveal className="border-t border-black/10 pt-6">
-                <PainIcon d={d} />
-                <h3 className="mb-2 text-[18px] font-semibold leading-snug tracking-tight text-[#000814]">{title}</h3>
-                <p className="text-[15px] leading-[1.7] text-black/65">{body}</p>
-              </div>
-            ))}
-          </div>
-
-          {/* Brücke als dunkles Panel (gleiche Optik wie die Visuals) */}
-          <div
-            data-reveal
-            className="mt-12 rounded-[20px] bg-gradient-to-b from-[#021830] to-[#010d1a] p-6 sm:mt-16 sm:p-10"
-          >
-            <p className="mx-auto max-w-[44rem] text-center text-[clamp(17px,2vw,22px)] font-semibold leading-[1.5] text-white">
-              In 15 Minuten sehen Sie konkret, warum Besucher kommen, aber nicht anrufen. Und was sich daran ändern
-              lässt.{" "}
-              <span className="text-[#60d4ff]">Ohne dass Sie vorher irgendetwas vorbereiten müssen.</span>
-            </p>
-          </div>
-        </Container>
-      </section>
+      <NsPain />
 
       {/* ══ ABLAUF ══ */}
       <NextSteps />
@@ -1162,21 +1227,19 @@ const ErstGespraech = () => {
           <p className="mx-auto mt-4 max-w-[30rem] text-[15px] leading-[1.7] text-white/65 sm:text-base">
             15 Minuten, unverbindlich, keine Vorbereitung nötig.
           </p>
-          <button
-            type="button"
-            onClick={() => scrollToEl(formRef)}
-            className="group mt-8 inline-flex items-center gap-3 rounded-full bg-white px-7 py-3.5 text-[15px] font-semibold text-[#001D3D] outline-none transition-transform focus-visible:ring-2 focus-visible:ring-[#00A6FB] focus-visible:ring-offset-2 focus-visible:ring-offset-[#021830] active:scale-95"
-          >
-            Termin sichern
-            <span
-              aria-hidden="true"
-              className="flex h-6 w-6 items-center justify-center rounded-full bg-[#001D3D] text-white transition-transform duration-300 group-hover:-translate-y-0.5 motion-reduce:transition-none"
-            >
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                <path d="M6 9.5v-7M3 5.5l3-3 3 3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </span>
-          </button>
+          <div className="mt-8 flex justify-center">
+            <CTA1
+              bg="bg-white"
+              color="text-[#001D3D]"
+              hover="hover:text-[#001D3D]"
+              text="Termin sichern"
+              pad="px-5 py-2.5"
+              icon={<FaArrowDown />}
+              to={null}
+              location="erstgespraech_bottom"
+              onClick={() => scrollToEl(formRef)}
+            />
+          </div>
         </div>
       </section>
     </div>

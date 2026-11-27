@@ -112,53 +112,42 @@ const Testimonials = ({
           className="group block rounded-[22px] border border-black/10 bg-[#F3F4F7] p-2.5 outline-none transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:shadow-[0_30px_60px_-30px_rgba(11,37,64,0.35)] focus-visible:ring-2 focus-visible:ring-[#00A6FB]"
         >
           <div
-            className="relative grid overflow-hidden rounded-2xl border border-black/[0.06] bg-white lg:grid-cols-[minmax(0,4.2fr)_minmax(0,7.8fr)]"
+            className="relative grid overflow-hidden rounded-2xl border border-black/[0.06] bg-white lg:grid-cols-[minmax(0,4.2fr)_minmax(0,7.8fr)] lg:grid-rows-[1fr_auto]"
             style={{ background: 'radial-gradient(80% 60% at 20% 0%, rgba(47,123,255,.10), transparent 70%), #fff' }}
           >
-            {/* Links: Bewertung + Person */}
-            <div className="flex flex-row items-center justify-between gap-4 border-b border-black/[0.06] px-6 py-5 sm:px-9 lg:flex-col lg:items-start lg:justify-between lg:border-b-0 lg:border-r lg:py-10">
-              <div>
+            {/* 1) Bewertung (mobil oben) */}
+            <div className="px-5 pb-1 pt-6 sm:px-9 sm:pt-8 lg:col-start-1 lg:row-start-1 lg:border-r lg:border-black/[0.06] lg:py-10">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 lg:block">
                 <Stars size={20} />
-                <p className="mt-3 flex items-baseline gap-2">
-                  <span className="text-[clamp(40px,5vw,60px)] font-semibold leading-none tracking-tight text-[#0B2540]">5,0</span>
+                <p className="flex items-baseline gap-2 lg:mt-3">
+                  <span className="text-[34px] font-semibold leading-none tracking-tight text-[#0B2540] sm:text-[40px] lg:text-[clamp(44px,5vw,60px)]">
+                    5,0
+                  </span>
                   <span className="text-[13px] text-[#5B6B80]">von 5 Sternen</span>
                 </p>
-                <p className="mt-3 flex items-center gap-2 text-[13px] font-medium text-[#33435A]">
-                  <GoogleIcon />
-                  Verifizierte Google-Bewertung
-                </p>
               </div>
-
-              <div className="flex items-center gap-3 text-left">
-                <span
-                  aria-hidden="true"
-                  className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-[#001D3D] text-[13px] font-semibold text-white"
-                >
-                  {REVIEW.initials}
-                </span>
-                <span className="leading-tight">
-                  <b className="block text-[15px] font-semibold text-[#0B2540]">{REVIEW.name}</b>
-                  <small className="block text-[13px] text-[#5B6B80]">{REVIEW.role}</small>
-                </span>
-              </div>
+              <p className="mt-3 flex items-center gap-2 text-[13px] font-medium text-[#33435A]">
+                <GoogleIcon />
+                Verifizierte Google-Bewertung
+              </p>
             </div>
 
-            {/* Rechts: Zitat */}
-            <div className="relative px-6 py-7 sm:px-10 sm:py-10 lg:py-12">
+            {/* 2) Zitat (mobil in der Mitte, Desktop rechts über beide Zeilen) */}
+            <div className="relative px-5 py-5 sm:px-10 sm:py-8 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:py-12">
               <svg
                 aria-hidden="true"
                 width="96"
                 height="96"
                 viewBox="0 0 24 24"
-                className="pointer-events-none absolute right-6 top-4 text-[#003566] opacity-[0.06] sm:right-10 sm:top-8"
+                className="pointer-events-none absolute right-4 top-2 text-[#003566] opacity-[0.06] sm:right-10 sm:top-8"
               >
                 <path fill="currentColor" d="M9.5 6C6.5 7 4.5 9.6 4.5 13v5h6v-6h-3c0-2 1-3.3 3-4L9.5 6zm9 0c-3 1-5 3.6-5 7v5h6v-6h-3c0-2 1-3.3 3-4L18.5 6z" />
               </svg>
 
-              <p className="relative text-[15px] font-semibold text-[#2F7BFF] sm:text-base">{REVIEW.headline}</p>
+              <p className="relative text-[15px] font-semibold leading-snug text-[#2F7BFF] sm:text-base">{REVIEW.headline}</p>
 
-              <blockquote className="relative mt-4">
-                <p className="text-[19px] font-semibold leading-[1.4] tracking-tight text-[#0B2540] sm:hidden">
+              <blockquote className="relative mt-3 sm:mt-4">
+                <p className="text-[18px] font-semibold leading-[1.45] tracking-tight text-[#0B2540] sm:hidden">
                   „{REVIEW.short}“
                 </p>
                 <p className="hidden text-[clamp(21px,2.2vw,28px)] font-semibold leading-[1.35] tracking-tight text-[#0B2540] sm:block">
@@ -166,7 +155,7 @@ const Testimonials = ({
                 </p>
               </blockquote>
 
-              <span className="relative mt-7 inline-flex items-center gap-2.5 text-[14px] font-semibold text-[#2F7BFF]">
+              <span className="relative mt-5 inline-flex items-center gap-2.5 text-[14px] font-semibold text-[#2F7BFF] sm:mt-7">
                 Bewertung auf Google ansehen
                 <span
                   aria-hidden="true"
@@ -176,6 +165,20 @@ const Testimonials = ({
                     <path d="M2.5 6h7M6.5 3l3 3-3 3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </span>
+              </span>
+            </div>
+
+            {/* 3) Person (mobil unten, Desktop links unten) */}
+            <div className="flex items-center gap-3 border-t border-black/[0.06] px-5 py-4 sm:px-9 lg:col-start-1 lg:row-start-2 lg:border-r lg:py-6">
+              <span
+                aria-hidden="true"
+                className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-[#001D3D] text-[13px] font-semibold text-white"
+              >
+                {REVIEW.initials}
+              </span>
+              <span className="leading-tight">
+                <b className="block text-[15px] font-semibold text-[#0B2540]">{REVIEW.name}</b>
+                <small className="block text-[13px] text-[#5B6B80]">{REVIEW.role}</small>
               </span>
             </div>
           </div>
