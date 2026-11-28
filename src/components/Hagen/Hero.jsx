@@ -568,7 +568,7 @@ useLayoutEffect(() => {
                 className="md:hidden text-[15px] text-[#000814]/75 mb-5"
               >
               Die meisten Websites sehen gut aus, aber verlieren täglich potenzielle Kunden, weil kein klares System dahinter steckt.
-              <br/> <br/>Entscheidend ist nicht das Design, sondern ob deine Website messbar Anfragen erzeugt.
+              <br/> <br/>Entscheidend ist nicht das Design, sondern ob ihre Website messbar Anfragen erzeugt.
               </p>
 
               {/* md+ only */}
